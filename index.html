@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Ysmar</title>
+    <style>
+        body { margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; background: #000; font-family: 'Arial', sans-serif; text-align: center; transition: 0.5s; overflow: hidden; }
+        #texto { font-size: 3rem; font-weight: bold; transition: 0.3s; padding: 20px; }
+        
+        /* Efecto Romántico */
+        .romantico { color: #ff69b4; text-shadow: 0 0 20px #ff1493; animation: latido 1.5s infinite; }
+        @keyframes latido { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* Efecto Feo/Risa */
+        .feo { color: #32cd32; text-shadow: 0 0 20px #00ff00; animation: vibrar 0.1s infinite; font-family: 'Comic Sans MS', cursive; }
+        @keyframes vibrar { 0% { transform: translate(2px, 2px); } 50% { transform: translate(-2px, -2px); } 100% { transform: translate(2px, -2px); } }
+
+        /* Efecto Final */
+        .final { color: #00fbff; text-shadow: 0 0 20px #00fbff; animation: girar 2s infinite alternate; }
+        @keyframes girar { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="texto" class="romantico">Ysmar eres demasiado...</div>
+
+    <script>
+        const pantalla = document.body;
+        const txt = document.getElementById('texto');
+
+        setTimeout(() => { txt.innerText = "pero DEMASIADO"; }, 2000);
+
+        setTimeout(() => { 
+            txt.innerText = "FEA Y ENFERMA JAJAJAJA"; 
+            txt.className = "feo";
+            pantalla.style.background = "#1a3300";
+        }, 4500);
+
+        setTimeout(() => { 
+            txt.innerText = "na mentira tqm..."; 
+            txt.className = "romantico";
+            pantalla.style.background = "#000";
+        }, 7500);
+
+        setTimeout(() => { 
+            txt.innerText = "pero si eres JAJAJJSAJJSJSHAJHAJSA"; 
+            txt.className = "feo";
+            pantalla.style.background = "#220000";
+        }, 10000);
+    </script>
+</body>
+</html>
